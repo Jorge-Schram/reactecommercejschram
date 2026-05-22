@@ -1,0 +1,26 @@
+[
+  {
+    "text": "inicio",
+    "url": "/"
+  },
+  {
+    "text": "productos",
+    "url": "/productos"
+  },
+    {
+    "text": "Agregar Nuevo Producto",
+    "url": "/add-product"
+  },
+  {
+    "text": "nosotros",
+    "url": "/nosotros"
+  },
+  {
+    "text": "contacto",
+    "url": "/contacto"
+  },
+    {
+    "text": "Mi carrito",
+    "url": "/carrito"
+  }
+]

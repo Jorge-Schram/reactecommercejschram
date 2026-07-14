@@ -1,5 +1,7 @@
 import { FormularioContainer } from '../FormularioProducto/FormularioContainer'
 import { useState, useEffect } from 'react';
+import { collection, getDocs } from 'firebase/firestore';
+import { db } from '../../firebase/config';
 import Item from '../item/Item';
 
 function ItemListContainer() {
@@ -8,12 +10,13 @@ function ItemListContainer() {
   const [cargando, setCargando] = useState(true)
 
   useEffect(() => {
-    fetch('/data/productos.json')
-      .then((res) => {
-        if (!res.ok) throw new Error('No se pudo cargar los productos')
-        return res.json()
+    const prodDB = collection(db, "productos")
+    getDocs(prodDB)
+      .then((resp) => {
+        setProductos(resp.docs.map((doc) => {
+          return { ...doc.data() }
+        }))
       })
-      .then((datos) => setProductos(datos))
       .catch((err) => setError(err.message))
       .finally(() => setCargando(false))
   }, [])
@@ -52,7 +55,6 @@ function ItemListContainer() {
           <Item key={producto.id} {...producto} />
         ))}
       </div>
-      < FormularioContainer />
     </div>
   )
 }

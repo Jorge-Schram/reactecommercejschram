@@ -1,11 +1,26 @@
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { useCart } from '../../context/CarritoContext'
 
 function Carrito() {
-  const items = []
+  const { cart, clearCart, getCartTotal } = useCart()
+  const navigate = useNavigate()
+  const [mensaje, setMensaje] = useState('')
 
-  if (items.length === 0) {
+  const handleFinalizarCompra = () => {
+    setMensaje('¡Gracias por tu compra!')
+    clearCart()
+    setTimeout(() => navigate('/'), 1500)
+  }
+
+  if (cart.length === 0) {
     return (
       <div className="container py-5 text-center">
+        {mensaje && (
+          <div className="alert alert-success" role="alert">
+            ✅ {mensaje}
+          </div>
+        )}
         <div className="py-5">
           <div className="fs-1 mb-3">🛒</div>
           <h2 className="fw-bold mb-2">Tu carrito está vacío</h2>
@@ -18,7 +33,7 @@ function Carrito() {
     )
   }
 
-  const total = items.reduce((acc, item) => acc + item.precio * item.cantidad, 0)
+  const total = getCartTotal()
 
   return (
     <div className="container py-5">
@@ -38,7 +53,7 @@ function Carrito() {
                   </tr>
                 </thead>
                 <tbody>
-                  {items.map((item) => (
+                  {cart.map((item) => (
                     <tr key={item.id}>
                       <td className="ps-4">
                         <div className="d-flex align-items-center gap-3">
@@ -46,12 +61,10 @@ function Carrito() {
                           <span className="fw-medium">{item.nombre}</span>
                         </div>
                       </td>
-                      <td className="text-center">
-                        <input type="number" className="form-control form-control-sm text-center mx-auto" style={{ width: '70px' }} defaultValue={item.cantidad} min={1} />
-                      </td>
+                      <td className="text-center">{item.quantity}</td>
                       <td className="text-end">${item.precio.toLocaleString('es-AR')}</td>
                       <td className="text-end pe-4 fw-semibold">
-                        ${(item.precio * item.cantidad).toLocaleString('es-AR')}
+                        ${(item.precio * item.quantity).toLocaleString('es-AR')}
                       </td>
                     </tr>
                   ))}
@@ -59,11 +72,15 @@ function Carrito() {
               </table>
             </div>
           </div>
-          <Link to="/productos" className="btn btn-outline-secondary mt-3">
-            ← Seguir comprando
-          </Link>
+          <div className="d-flex justify-content-between mt-3">
+            <Link to="/productos" className="btn btn-outline-secondary">
+              ← Seguir comprando
+            </Link>
+            <button className="btn btn-outline-danger" onClick={clearCart}>
+              Vaciar carrito
+            </button>
+          </div>
         </div>
-
         <div className="col-lg-4">
           <div className="card border-0 shadow-sm">
             <div className="card-body p-4">
@@ -82,7 +99,7 @@ function Carrito() {
                 <span className="text-primary">${total.toLocaleString('es-AR')}</span>
               </div>
               <div className="d-grid">
-                <button className="btn btn-primary btn-lg">Finalizar compra</button>
+                <button className="btn btn-primary btn-lg" onClick={handleFinalizarCompra}>Finalizar compra</button>
               </div>
             </div>
           </div>

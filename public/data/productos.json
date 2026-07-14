@@ -4,6 +4,7 @@
     "nombre": "Camara Instantánea",
     "precio": 85000,
     "stock": 22,
+    "destacado": true,
     "imagen": "/images/CamaraInstantanea.png"
   },
   {
@@ -11,6 +12,7 @@
     "nombre": "Camara Nikon",
     "precio": 97500,
     "stock": 2,
+    "destacado": true,
     "imagen": "/images/CamaraNikon.webp"
   },
   {
@@ -18,6 +20,7 @@
     "nombre": "Monitor Curvo",
     "precio": 110000,
     "stock": 2,
+    "destacado": true,
     "imagen": "/images/MonitorCurvo.jpg"
   },
   {
@@ -25,6 +28,7 @@
     "nombre": "Monitor Asus",
     "precio": 230000,
     "stock": 18,
+    "destacado": true,
     "imagen": "/images/MonitorAsus.jpg"
   },
   {
@@ -32,6 +36,7 @@
     "nombre": "Mouse",
     "precio": 15500,
     "stock": 42,
+    "destacado": true,
     "imagen": "/images/Mouse.jpg"
   },
   {
@@ -39,6 +44,7 @@
     "nombre": "Notebook Pro",
     "precio": 1100000,
     "stock": 8,
+    "destacado": true,
     "imagen": "/images/NotebookPro.jpeg"
   },
   {
@@ -46,6 +52,7 @@
     "nombre": "Teclado Mecanico",
     "precio": 18000,
     "stock": 19,
+    "destacado": true,
     "imagen": "/images/TecladoMecanico.jpg"
   },
   {
@@ -53,6 +60,7 @@
     "nombre": "windows 11",
     "precio": 120000,
     "stock": 50,
+    "destacado": true,
     "imagen": "/images/windows11.jpg"
   }
 ]
